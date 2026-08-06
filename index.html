@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CuckooChime brings the soul of the Black Forest to your pocket. Authentic cuckoo clock chimes with smart silent hours.">
     <title>CuckooChime | The Forest's Timepiece</title>
+    <link rel="icon" href="app-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -13,18 +15,51 @@
             --cream: #f5f5dc;
         }
 
+        * { box-sizing: border-box; }
+
         body {
             margin: 0;
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, var(--forest-dark) 0%, #0d1a0d 100%);
+            background: linear-gradient(180deg, var(--forest-dark) 0%, #0d1a0d 100%);
             color: var(--cream);
             line-height: 1.6;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(-2deg); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .logo, h1, .tagline, .app-mockup, .play-badge {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
 
         /* --- Header --- */
         header {
-            padding: 40px 20px;
+            padding: 48px 20px 8px;
             text-align: center;
         }
 
@@ -32,38 +67,111 @@
             width: 100px;
             height: 100px;
             border-radius: 22%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,175,55,0.15);
             margin-bottom: 20px;
+            animation: fadeUp 0.8s ease both;
         }
 
         h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3rem;
+            font-size: clamp(2.5rem, 7vw, 3.5rem);
             margin: 0;
             color: var(--accent-gold);
+            letter-spacing: 0.02em;
+            animation: fadeUp 0.8s ease 0.15s both;
+        }
+
+        .tagline {
+            margin: 12px auto 0;
+            font-weight: 300;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            opacity: 0.85;
+            max-width: 30ch;
+            animation: fadeUp 0.8s ease 0.3s both;
         }
 
         /* --- Hero Section --- */
         .hero {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 60px 20px;
+            padding: 40px 20px 20px;
             text-align: center;
         }
 
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(212,175,55,0.14) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
         .app-mockup {
+            position: relative;
             max-width: 300px;
+            width: min(300px, 70vw);
             border-radius: 40px;
             border: 8px solid #222;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            margin-top: -30px;
-            transform: rotate(-2deg);
-            transition: transform 0.3s ease;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 60px rgba(212,175,55,0.08);
+            animation: fadeUp 0.9s ease 0.45s both, float 7s ease-in-out 1.5s infinite;
         }
 
         .app-mockup:hover {
+            animation-play-state: paused;
             transform: rotate(0deg) scale(1.05);
+        }
+
+        .play-badge {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #0f0f0f;
+            color: #fff;
+            border-radius: 14px;
+            padding: 12px 28px 12px 20px;
+            margin-top: 48px;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeUp 0.8s ease 0.6s both;
+        }
+
+        .play-badge svg {
+            width: 34px;
+            height: 34px;
+            fill: var(--accent-gold);
+        }
+
+        .play-badge .badge-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.15;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .play-badge .badge-text strong {
+            font-size: 1.15rem;
+            letter-spacing: 0;
+            text-transform: none;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .play-badge:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(0,0,0,0.55), 0 0 30px rgba(212,175,55,0.15);
         }
 
         /* --- Features --- */
@@ -71,50 +179,73 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
-            padding: 80px 10%;
-            background: rgba(0,0,0,0.2);
+            padding: 90px 10% 100px;
+            background: rgba(0,0,0,0.25);
         }
 
         .feature-card {
             background: rgba(62, 39, 35, 0.4);
-            padding: 40px;
+            padding: 44px 36px;
             border-radius: 20px;
             border: 1px solid rgba(212, 175, 55, 0.2);
             backdrop-filter: blur(10px);
             text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 18px;
+            fill: none;
+            stroke: var(--accent-gold);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .feature-card h3 {
             color: var(--accent-gold);
             font-family: 'Playfair Display', serif;
+            margin: 0 0 10px;
         }
 
-        /* --- Download Button --- */
-        .cta-button {
-            display: inline-block;
-            background: var(--accent-gold);
-            color: var(--wood-brown);
-            padding: 18px 40px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.2rem;
-            margin-top: 40px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-            transition: all 0.3s ease;
-        }
-
-        .cta-button:hover {
-            background: var(--cream);
-            transform: translateY(-5px);
+        .feature-card p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.95rem;
         }
 
         /* --- Footer --- */
         footer {
             text-align: center;
-            padding: 60px 20px;
+            padding: 40px 20px 60px;
             font-size: 0.9rem;
             opacity: 0.7;
+        }
+
+        footer a {
+            color: var(--cream);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--accent-gold);
+        }
+
+        footer .ornament {
+            display: block;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            letter-spacing: 0.6em;
+            opacity: 0.6;
         }
     </style>
 </head>
@@ -123,30 +254,56 @@
     <header>
         <img src="app-icon.png" alt="CuckooChime Logo" class="logo">
         <h1>CuckooChime</h1>
-        <p>The soul of the Black Forest, right in your pocket.</p>
+        <p class="tagline">The soul of the Black Forest, right in your pocket.</p>
     </header>
 
     <section class="hero">
         <img src="app-screenshot.jpg" alt="App Screenshot" class="app-mockup">
-        
-        <a href="https://play.google.com/store/apps/details?id=org.dyndns.warenix.cuckoochime" target="_blank" class="cta-button">Download for Android</a>
+
+        <a href="https://play.google.com/store/apps/details?id=org.dyndns.warenix.cuckoochime" target="_blank" class="play-badge" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.5 3.1v17.8c0 1 .9 1.6 1.8 1.1L18.6 13c.8-.5.8-1.5 0-2L5.3 2c-.9-.5-1.8.1-1.8 1.1z"/>
+            </svg>
+            <span class="badge-text">Get it on<br><strong>Google Play</strong></span>
+        </a>
     </section>
 
     <section class="features">
-        <div class="feature-card">
+        <div class="feature-card reveal">
+            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3.5 2"/>
+            </svg>
             <h3>Authentic Chimes</h3>
             <p>High-fidelity recordings of mechanical cuckoo clocks with correct hourly counts.</p>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal">
+            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+            </svg>
             <h3>Silent Hours</h3>
             <p>Smart "Do Not Disturb" scheduling. Let the bird sleep when you do.</p>
         </div>
     </section>
 
     <footer>
+        <span class="ornament">&bull; &bull; &bull;</span>
         <p>&hearts; Luna and Isla.</p>
-        <p><a href="privacy-policy.html" style="color: var(--cream);">Privacy Policy</a> | <a href="#" style="color: var(--cream);">Support</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
     </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
 
 </body>
 </html>
